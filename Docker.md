@@ -50,3 +50,4 @@ $ docker run -v /absolute/path/nnpy.db:/app/nnpy.db -e VIRTUAL_HOST=example.com 
 
 In this version, we skipped the `-p` option for exposing port. This is because nginx-proxy uses Docker socket to access the container and server it using it's own port. Additionally, an environment variable `VIRTUAL_HOST` is added using `-e` option, that tells nginx-proxy which host to serve the application.
 
+:warning: Nginx-proxy limits `client_max_body_size` to 2M by deaful that means pastes larger then 2mb will not be supported. The fix is to add custom size into Nginx-proxy. See [this comment](https://github.com/jwilder/nginx-proxy/issues/981#issuecomment-355765223) for more details.
