@@ -1,15 +1,20 @@
-# nnpy
+# Nnpy
 
-**nnpy** is a very simple implementation of [Pastebin](https://en.wikipedia.org/wiki/Pastebin) service. It is a Python based web application with [Flask](http://flask.pocoo.org/) framework, which is inspired by [nnmm](https://nnmm.nl/) which is originally implemented in PHP. It uses [Sqlite](https://www.sqlite.org/index.html) database to store and retrieve data.
+**Nnpy** is a very simple Pastebin server and a clone of [nnmm](https://nnmm.nl/). It is written in [Python 3](https://www.python.org/) and uses [Flask](http://flask.pocoo.org/) web framework. To store data, it relies on [SQLite](https://www.sqlite.org/) database. It differs from traditional pastebin servers in the way of pasting data as it do not include a form to submit data. It relies on other software to send *POST* request directly which it processes and returns back a url string with some random letters which acts as a key to retrive data from the database when it receives *GET* request at that url.
 
-**nnpy** is very small in size and therefore, do not have a built-in web form to post data. However, it relies on tools like [cURL](https://en.wikipedia.org/wiki/CURL) to send *POST* requests directly to the web server with data. To post something to **nnpy** server following commands can be executed.
+A very simple example of piping output of `ls` command to `curl` which sends it to **nnpy**.
 
 ```bash
-$ <cmd> | curl --data-urlencode c@- "https://example.com/"
-$ curl --data-urlencode c@- "https://example.com/" < file.txt
+$ ls -l | curl --data-urlencode c@- https://example.com
+https://example.com/U01mj
 ```
 
-In response to the above request, server will respond with a url string with base url, followed by 5 randomly generated characters. On visiting this url, data can be retrieved from the server.
+Another example of pasting the contents of a plain text file by redirecting the input to `curl` command.
+
+```bash
+$ curl --data-urlencode c@- https://exampe.com < plain.txt
+https://example.com/jSnn4
+```
 
 # License
 
